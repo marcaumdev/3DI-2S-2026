@@ -1,0 +1,173 @@
+
+/* PERFIL */
+
+.conteudo-perfil {
+    display: flex;
+    margin-top: 30px;
+    padding: 50px;
+    background: #0d0b1d;
+    border: 1px solid #242039;
+    border-radius: 10px;
+}
+
+.conteudo-perfil h2 {
+    font-size: 25px;
+    border-left: 10px solid var(--rosa);
+    padding-left: 20px;
+    margin-bottom: 50px;
+}
+
+/* FOTO DE PERFIL */
+
+.foto-perfil {
+    width: 38%;
+    border-right: 1px solid #242039;
+}
+
+.alterar-foto {
+    width: 210px;
+    height: 210px;
+    position: relative;
+    margin-top: 50px;
+}
+
+.alterar-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.botao-foto {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rosa);
+    border-radius: 50%;
+    color: var(--texto);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#arquivo-foto {
+    display: none;
+}
+
+.foto-perfil p {
+    width: 210px;
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* DADOS PESSOAIS */
+
+.dados-pessoais {
+    flex: 1;
+    padding-left: 50px;
+}
+
+.formulario-perfil {
+    max-width: 80%;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.campo-formulario label {
+    font-size: 16px;
+}
+
+.campo-formulario input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--campo);
+    color: var(--texto);
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.campo-formulario input::placeholder {
+    color: var(--texto);
+}
+
+/* BOTÕES */
+
+.botoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.botao-limpar {
+    padding: 10px 20px;
+    border: 2px solid var(--rosa);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--texto);
+    font-size: 15px;
+}
+
+.botao-salvar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: var(--rosa);
+    color: var(--texto);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .conteudo-perfil {
+        padding: 30px;
+    }
+
+    .foto-perfil {
+        width: 40%;
+    }
+
+    .dados-pessoais {
+        padding-left: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .perfil {
+        margin-top: 40px;
+    }
+
+    .conteudo-perfil {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .foto-perfil {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #242039;
+        padding-bottom: 40px;
+    }
+
+    .dados-pessoais {
+        padding-left: 0;
+    }
+
+    .botoes-formulario {
+        gap: 15px;
+    }
+}

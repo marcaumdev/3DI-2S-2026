@@ -1,4 +1,5 @@
 import type { RespostaLogin } from "../types/auth";
+import type { usuario } from "../types/usuario";
 
 // função de salvar a sessão do usuário
 export function salvarSessao(dados: RespostaLogin) {
@@ -14,11 +15,7 @@ export function salvarSessao(dados: RespostaLogin) {
     //      email: "email@email.com",
     //      tipoUsuario: "Admin"
     //}
-    sessionStorage.setItem("usuario", JSON.stringify({ 
-        nome: dados.usuario.nome,
-        email: dados.usuario.email,
-        tipoUsuario: dados.usuario.tipoUsuario
-    }));
+    sessionStorage.setItem("usuario", JSON.stringify(dados.usuario));
 
     sessionStorage.setItem("expiracaoUtc", dados.expiracaoUtc);
 }
@@ -36,7 +33,7 @@ export function obterUsuario() {
     // aqui nessa função validamos se o usuário existe
     // se existir: retorna o objeto com as informações do usuário
     // se não: retorna null
-    return usuario ? JSON.parse(usuario) : null;
+    return usuario ? JSON.parse(usuario) as usuario : null;
 }
 
 // Limpando a sessão do navegador

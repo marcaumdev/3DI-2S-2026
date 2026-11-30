@@ -507,6 +507,12 @@
                   "FotoPerfil": {
                     "type": "string"
                   },
+                  "TipoUsuario": {
+                    "type": "string"
+                  },
+                  "Ativo": {
+                    "type": "boolean"
+                  },
                   "ArquivoImagem": {
                     "type": "string",
                     "format": "binary"
@@ -526,6 +532,12 @@
                 "FotoPerfil": {
                   "style": "form"
                 },
+                "TipoUsuario": {
+                  "style": "form"
+                },
+                "Ativo": {
+                  "style": "form"
+                },
                 "ArquivoImagem": {
                   "style": "form"
                 }
@@ -537,7 +549,12 @@
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
       }
     },
     "/api/Usuario/{id}": {
@@ -610,6 +627,12 @@
                   "FotoPerfil": {
                     "type": "string"
                   },
+                  "TipoUsuario": {
+                    "type": "string"
+                  },
+                  "Ativo": {
+                    "type": "boolean"
+                  },
                   "ArquivoImagem": {
                     "type": "string",
                     "format": "binary"
@@ -627,6 +650,12 @@
                   "style": "form"
                 },
                 "FotoPerfil": {
+                  "style": "form"
+                },
+                "TipoUsuario": {
+                  "style": "form"
+                },
+                "Ativo": {
                   "style": "form"
                 },
                 "ArquivoImagem": {

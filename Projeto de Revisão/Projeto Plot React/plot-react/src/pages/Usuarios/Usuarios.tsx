@@ -4,7 +4,7 @@ import MenuLateral from "../../components/MenuLateral";
 import MenuUsuario from "../../components/MenuUsuario";
 import "./Usuarios.css";
 import type { usuario } from "../../types/usuario";
-import { cadastrarUsuario, editarUsuario, listarUsuarios } from "../../api/usuarios";
+import { cadastrarUsuario, editarUsuario, excluirUsuario, listarUsuarios } from "../../api/usuarios";
 
 function Usuarios() {
 
@@ -153,6 +153,29 @@ function Usuarios() {
         window.scrollTo({ top: 0, behavior: "smooth" })
     }
 
+    // Exlcui um usuário após a confirmação
+    async function removerUsuario(id: number){
+        const confirmar = window.confirm(
+            "Deseja realmente excluir este usuário?"
+        );
+
+        if(!confirmar) return;
+
+        try{
+            await excluirUsuario(id);
+
+            if(idEdicao === id){
+                limparFormulario();
+            }
+
+            await carregarUsuarios();
+            alert("Usuário excluído com sucesso!");
+        }catch(error){
+            console.error("Erro ao excluir um usuário:", error);
+            alert("Não foi possível excluir o usuário");
+        }
+    }
+
     return (
         <div className="layout-principal">
 
@@ -265,7 +288,7 @@ function Usuarios() {
                                 </button>
 
                                 <button
-                                    type="button"
+                                    type="submit"
                                     className="botao-salvar"
                                     disabled={salvando}
                                 >
@@ -366,7 +389,8 @@ function Usuarios() {
                                                 <button
                                                     type="button"
                                                     className="botao-acao"
-                                                    title="Excluir">
+                                                    title="Excluir"
+                                                    onClick={() => removerUsuario(usuario.idUsuario)}>
                                                     <i className="fa-regular fa-trash-can"></i>
                                                 </button>
                                             </td>
