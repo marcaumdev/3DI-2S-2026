@@ -4,6 +4,7 @@ import Home from "./pages/Home/Home"
 import RotaProtegida from "./routes/RotaProtegida"
 import Detalhes from "./pages/Detalhes/Detalhes"
 import Filmes from "./pages/Filmes/Filmes"
+import Usuarios from "./pages/Usuarios/Usuarios"
 
 
 function App() {
@@ -23,6 +24,11 @@ function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/detalhes/:id" element={<Detalhes />} />
           <Route path="/filmes" element={<Filmes />} />
+        </Route>
+
+        {/* Rotas exclusivas para administradores */}
+        <Route element={<RotaProtegida perfilPermitido="Admin"/>}>
+          <Route path="/usuarios" element={<Usuarios/>}/>
         </Route>
 
       </Routes>

@@ -7,7 +7,7 @@ import "./Filmes.css";
 import type { Filme } from "../../types/filme";
 import type { Genero } from "../../types/genero";
 import { cadastrarFilme, editarFilme, excluirFilme, listarFilmes } from "../../api/filmes";
-import { listarGeneros } from "../../api/generos";
+import { CadastrarGenero, listarGeneros } from "../../api/generos";
 import { obterUsuario } from "../../services/sessaoService";
 
 function Filmes() {
@@ -21,6 +21,9 @@ function Filmes() {
 
     const [filmes, setFilmes] = useState<Filme[]>([])
     const [generos, setGeneros] = useState<Genero[]>([])
+
+    const [popupGenero, setPopupGenero] = useState(false)
+    const [nomeGenero, setNomeGenero] = useState("")
 
     const [busca, setBusca] = useState("");
     const [ano, setAno] = useState("");
@@ -131,7 +134,7 @@ function Filmes() {
             if (idEdicao === null) {
                 await cadastrarFilme(dados);
                 alert("Filme cadastrado com sucesso!");
-            } else{
+            } else {
                 await editarFilme(idEdicao, dados)
                 alert("Filme atualizado com sucesso!")
             }
@@ -143,8 +146,8 @@ function Filmes() {
             limparFormulario();
 
         } catch (error) {
-            console.error("Erro ao cadastrar filme:", error);
-            alert("Não foi possível cadastrar o filme.")
+            console.error("Erro ao salvar filme:", error);
+            alert("Não foi possível salvar o filme.")
         }
     }
 
@@ -178,16 +181,16 @@ function Filmes() {
         window.scrollTo({ top: 0, behavior: "smooth" })
     }
 
-    async function removerFilme(id: number){
+    async function removerFilme(id: number) {
         // Solicita a confirmação antes de excluir o filme
         const confirmar = window.confirm(
             "Deseja realmente excluir este filme?"
         )
 
         // Se o usuário cancelar, interrompe a função
-        if(!confirmar) return;
+        if (!confirmar) return;
 
-        try{
+        try {
             // Envia a requisição de exclusão para API
             await excluirFilme(id);
 
@@ -196,13 +199,41 @@ function Filmes() {
             setFilmes(resposta.items);
 
             // Limpa o formulário se o filme excluído estiver em edição
-            if(idEdicao === id){
+            if (idEdicao === id) {
                 limparFormulario();
             }
             alert("Filme excluído com sucesso")
-        } catch(error) {
+        } catch (error) {
             console.error("Erro ao excluir filme:", error);
             alert("Não foi possível excluir o filme");
+        }
+    }
+
+    async function salvarGenero(evento: React.SubmitEvent<HTMLFormElement>) {
+        // Evita o comportamento padrão do formulário (Atualizar a tela)
+        evento.preventDefault();
+
+        // Verifica se o nome do gênero está vazio
+        if (!nomeGenero.trim()) {
+            return;
+        }
+
+        try {
+            // Envia o novo gênero para a API, tirando espaços antes e depois do texto
+            await CadastrarGenero(nomeGenero.trim());
+
+            // Atualiza a lista de gêneros
+            const resposta = await listarGeneros()
+            setGeneros(resposta);
+
+            // Limpa o campo e fecha o popup
+            setNomeGenero("");
+            setPopupGenero(false);
+
+            alert("Gênero cadastrado com sucesso!");
+        } catch (error) {
+            console.error("Erro ao cadastrar gênero:", error);
+            alert("Não foi possível cadastrar o gênero")
         }
     }
 
@@ -365,7 +396,14 @@ function Filmes() {
                                         })}
                                     </div>
 
-                                    <a href="#" className="adicionar-genero">
+                                    <a
+                                        href="#"
+                                        className="adicionar-genero"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            setPopupGenero(true);
+                                        }}
+                                    >
                                         + Adicione um gênero
                                     </a>
                                 </div>
@@ -471,8 +509,8 @@ function Filmes() {
                                                     type="button"
                                                     className="botao-acao"
                                                     title="Excluir"
-                                                    onClick={ 
-                                                    () => removerFilme(filme.idFilme)
+                                                    onClick={
+                                                        () => removerFilme(filme.idFilme)
                                                     }
                                                 >
                                                     <i className="fa-regular fa-trash-can"></i>
@@ -489,6 +527,44 @@ function Filmes() {
 
                 </section>
 
+                {/* POPUP DE CADASTRO DE GÊNERO */}
+                    { popupGenero &&
+                        <div className="fundo-popup">
+                        <div className="popup-genero">
+                            <h2>Cadastrar gênero</h2>
+                            <form onSubmit={salvarGenero}>
+                                <label htmlFor="nome-genero">Nome do gênero</label>
+                                <input
+                                    type="text"
+                                    id="nome-genero"
+                                    placeholder="Ex.: Comédia"
+                                    value={nomeGenero}
+                                    onChange={(e) => setNomeGenero(e.target.value)}
+                                    required
+                                />
+                                <div className="botoes-popup">
+                                    <button
+                                        type="button"
+                                        className="botao-limpar"
+                                        onClick={() => {
+                                            setPopupGenero(false);
+                                            setNomeGenero("");
+                                        }}
+                                    >
+                                        Cancelar
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        className="botao-salvar"
+                                    >
+                                        Salvar
+                                    </button>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>}
             </main>
         </div>
     );

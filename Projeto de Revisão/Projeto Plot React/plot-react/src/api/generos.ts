@@ -8,3 +8,10 @@ export async function listarGeneros() : Promise<Genero[]> {
 
     return resposta.data;
 }
+
+// Cadastra um novo gênero
+export async function CadastrarGenero(nome: string){
+    const resposta = await api.post("Genero", { nome });
+
+    return resposta.data;
+}
