@@ -40,7 +40,7 @@ public class UsuarioController : ControllerBase
     }
 
     [HttpPost]
-    [AllowAnonymous]
+    [Authorize]
     [Consumes("multipart/form-data")]
     [RequestSizeLimit(11 * 1024  * 1024)]
     public async Task<IActionResult> Cadastrar([FromForm] UsuarioDTO dto)
@@ -62,8 +62,8 @@ public class UsuarioController : ControllerBase
             Nome = dto.Nome,
             Email = dto.Email,
             Senha = dto.Senha,
-            TipoUsuario = "Usuario",
-            Ativo = true,
+            TipoUsuario = dto.TipoUsuario,
+            Ativo = dto.Ativo,
             FotoPerfil = novaUrl ?? (string.IsNullOrWhiteSpace(dto.FotoPerfil) ? null : dto.FotoPerfil)
         };
 
@@ -111,8 +111,8 @@ public class UsuarioController : ControllerBase
                 Nome = dto.Nome,
                 Email = dto.Email,
                 Senha = dto.Senha ?? string.Empty,
-                TipoUsuario = atual.TipoUsuario,
-                Ativo = atual.Ativo,
+                TipoUsuario = dto.TipoUsuario ?? atual.TipoUsuario,
+                Ativo = dto.Ativo ?? atual.Ativo,
                 FotoPerfil = foto
             });
         }

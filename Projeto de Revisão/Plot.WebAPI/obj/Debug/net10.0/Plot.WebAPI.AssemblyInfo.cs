@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Plot.WebAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b3905a63c9c192c471263d056b548b3e54b76ee2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f040e91430fd82d57c0a4adfc0e9f108c11ea13")]
 [assembly: System.Reflection.AssemblyProductAttribute("Plot.WebAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Plot.WebAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

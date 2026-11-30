@@ -13,6 +13,8 @@ public class UsuarioAtualizacaoDTO : IValidatableObject
     [MinLength(8)]
     public string? Senha { get; set; }
     public string? FotoPerfil { get; set; }
+    public string? TipoUsuario { get; set; } 
+    public bool? Ativo { get; set; }
 
     public IFormFile? ArquivoImagem { get; set; }
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
